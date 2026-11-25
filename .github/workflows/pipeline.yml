@@ -417,4 +417,8 @@ jobs:
           role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
           aws-region: ${{ env.AWS_REGION }}
       - name: Alarmes, conformité et dérive
-        run: bash scripts/post_deploiement.sh | tee -a "$GITHUB_STEP_SUMMARY"
+        shell: bash   # -eo pipefail : une erreur de vérification fait échouer l'étape
+        run: |
+          # numéro de compte lu à l'exécution puis masqué dans le journal public
+          echo "::add-mask::$(aws sts get-caller-identity --query Account --output text)"
+          bash scripts/post_deploiement.sh | tee -a "$GITHUB_STEP_SUMMARY"
