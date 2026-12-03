@@ -61,7 +61,7 @@ jobs:
         with: {name: couverture, path: coverage.xml}
       - name: Analyse SonarQube Cloud et quality gate
         if: ${{ env.SONAR_TOKEN != '' }}
-        uses: SonarSource/sonarqube-scan-action@v8.5.0
+        uses: SonarSource/sonarqube-scan-action@v8.5.1
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
         with:
