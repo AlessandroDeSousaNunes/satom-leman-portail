@@ -161,7 +161,7 @@ jobs:
           exit-code: "1"
           ignore-unfixed: true
       - name: SBOM CycloneDX (Syft)
-        uses: anchore/sbom-action@v0.24.3
+        uses: anchore/sbom-action@v0.24.4
         with:
           image: ${{ env.IMAGE }}:${{ github.sha }}
           format: cyclonedx-json
