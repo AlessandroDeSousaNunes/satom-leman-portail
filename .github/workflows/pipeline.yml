@@ -353,9 +353,8 @@ jobs:
         run: |
           # Chrome headless peut échouer à enregistrer la trace (NO_NAVSTART) : jusqu'à 3 tentatives
           for essai in 1 2 3; do
-            npx --yes lighthouse@12.8.2 "$URL_CIBLE/" --quiet --max-wait-for-load=60000 \
+            npx --yes --ignore-scripts lighthouse@12.8.2 "$URL_CIBLE/" --quiet --max-wait-for-load=60000 \
               --chrome-flags="--headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage" \
-              --extra-headers="{\"x-test-charge\":\"$JETON_CHARGE\"}" \
               --output=json --output=html --output-path=docs/rapports/lighthouse-dev && break
             echo "tentative $essai échouée"; [ "$essai" = 3 ] && exit 1; sleep 10
           done
@@ -417,4 +416,8 @@ jobs:
           role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
           aws-region: ${{ env.AWS_REGION }}
       - name: Alarmes, conformité et dérive
-        run: bash scripts/post_deploiement.sh | tee -a "$GITHUB_STEP_SUMMARY"
+        shell: bash   # -eo pipefail : une erreur de vérification fait échouer l'étape
+        run: |
+          # numéro de compte lu à l'exécution puis masqué dans le journal public
+          echo "::add-mask::$(aws sts get-caller-identity --query Account --output text)"
+          bash scripts/post_deploiement.sh | tee -a "$GITHUB_STEP_SUMMARY"

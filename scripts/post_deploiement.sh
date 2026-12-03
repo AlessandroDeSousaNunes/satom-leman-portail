@@ -5,15 +5,22 @@ ENV="${ENVIRONNEMENT:-prod}"
 
 echo "## Vérifications post-déploiement ($ENV, $(date -u +%FT%TZ))"
 echo
+# piles du portail lues par leur nom (le rôle de la pipeline n'a pas de droit de lecture sur toutes les piles)
+piles=""
+for modele in $(ls templates/[01][0-9]-*.yaml | sort); do
+  base=$(basename "$modele" .yaml)
+  [[ "$base" == 00-* ]] && continue
+  pile="portail-${ENV}-${base#*-}"
+  aws cloudformation describe-stacks --stack-name "$pile" > /dev/null 2>&1 && piles="$piles $pile"
+done
 echo "### Piles CloudFormation"
-aws cloudformation describe-stacks \
-  --query "Stacks[?starts_with(StackName, 'portail-${ENV}-')].[StackName,StackStatus]" --output text |
-  sed 's/^/- /'
+for pile in $piles; do
+  echo "- $pile : $(aws cloudformation describe-stacks --stack-name "$pile" --query 'Stacks[0].StackStatus' --output text)"
+done
 
 echo
 echo "### Dérive des piles"
-for pile in $(aws cloudformation describe-stacks \
-    --query "Stacks[?starts_with(StackName, 'portail-${ENV}-')].StackName" --output text); do
+for pile in $piles; do
   id=$(aws cloudformation detect-stack-drift --stack-name "$pile" --query StackDriftDetectionId --output text)
   for _ in $(seq 1 30); do
     etat=$(aws cloudformation describe-stack-drift-detection-status --stack-drift-detection-id "$id" \

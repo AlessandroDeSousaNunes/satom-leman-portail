@@ -663,76 +663,108 @@ Le numéro de compte AWS est masqué sur toutes les captures.
 
 ![Figure 160](s11-24-mesure-waf.png)
 
+**Figure 161** · Pipeline complète verte sur main (étapes 1 à 5) : ZAP 0 alerte (66 PASS), k6 p95 190 ms et 0 % d'erreur, Lighthouse performance 100, accessibilité 100, bonnes pratiques 96, SEO 100
+
+![Figure 161](s11-25-pipeline-verte.png)
+
+**Figure 162** · Pipeline #115 sur main : étapes 1 à 5 vertes (qualité, sécurité, image signée, déploiement dev, tests dynamiques), étape 6 en attente d'une demande de prod
+
+![Figure 162](s11-26-pipeline-verte-github.jpg)
+
 ## Sprint 12 · supervision et conformité
 
-**Figure 161** · état en lecture seule du compte de la classe : Security Hub non souscrit, aucun détecteur GuardDuty, aucun enregistreur AWS Config
+**Figure 163** · état en lecture seule du compte de la classe : Security Hub non souscrit, aucun détecteur GuardDuty, aucun enregistreur AWS Config
 
-![Figure 161](s12-01-etat-securite-compte.png)
+![Figure 163](s12-01-etat-securite-compte.png)
 
-**Figure 162** · secret ALERTE_EMAIL ajouté, adresse absente du dépôt
+**Figure 164** · secret ALERTE_EMAIL ajouté, adresse absente du dépôt
 
-![Figure 162](s12-02-secret-alerte.png)
+![Figure 164](s12-02-secret-alerte.png)
 
-**Figure 163** · pull request #35 : injection de panne pour le test d'alarme, 21 tests verts
+**Figure 165** · pull request #35 : injection de panne pour le test d'alarme, 21 tests verts
 
-![Figure 163](s12-03-pr-panne.png)
+![Figure 165](s12-03-pr-panne.png)
 
-**Figure 164** · sujet SNS du portail : abonnement e-mail en attente de confirmation ; 3 alarmes (5xx, latence p95, cibles non saines) à OK
+**Figure 166** · sujet SNS du portail : abonnement e-mail en attente de confirmation ; 3 alarmes (5xx, latence p95, cibles non saines) à OK
 
-![Figure 164](s12-04-sns-en-attente.png)
+![Figure 166](s12-04-sns-en-attente.png)
 
-**Figure 165** · mail de demande de confirmation SNS reçu (25.11, 10:07), numéro de compte masqué
+**Figure 167** · mail de demande de confirmation SNS reçu (25.11, 10:07), numéro de compte masqué
 
-![Figure 165](s12-05-sns-mail-confirmation.png)
+![Figure 167](s12-05-sns-mail-confirmation.png)
 
-**Figure 166** · abonnement e-mail au sujet SNS confirmé par l'exploitant (compte et identifiants masqués)
+**Figure 168** · abonnement e-mail au sujet SNS confirmé par l'exploitant (compte et identifiants masqués)
 
-![Figure 166](s12-06-sns-confirme.png)
+![Figure 168](s12-06-sns-confirme.png)
 
-**Figure 167** · test d'alarme : erreurs 5xx des cibles à partir de 13:29-13:30 UTC (75-80 / min), alarme portail-dev-alb-5xx en ALARM à 13:33:52
+**Figure 169** · test d'alarme : erreurs 5xx des cibles à partir de 13:29-13:30 UTC (75-80 / min), alarme portail-dev-alb-5xx en ALARM à 13:33:52
 
-![Figure 167](s12-07-alarme-declenchee.png)
+![Figure 169](s12-07-alarme-declenchee.png)
 
-**Figure 168** · mail ALARM reçu par l'exploitant le 25.11 à 14:33 (heure suisse) = 13:33 UTC, même minute que le passage en ALARM (compte masqué)
+**Figure 170** · mail ALARM reçu par l'exploitant le 25.11 à 14:33 (heure suisse) = 13:33 UTC, même minute que le passage en ALARM (compte masqué)
 
-![Figure 168](s12-08-mail-alarme.png)
+![Figure 170](s12-08-mail-alarme.png)
 
-**Figure 169** · test de bout en bout réussi : panne 13:29:30, ALARM 13:33:52 (4 min 22 s), mail reçu à 13:33 UTC (< 5 min), retour à OK 13:42:52
+**Figure 171** · test de bout en bout réussi : panne 13:29:30, ALARM 13:33:52 (4 min 22 s), mail reçu à 13:33 UTC (< 5 min), retour à OK 13:42:52
 
-![Figure 169](s12-09-test-alarme.png)
+![Figure 171](s12-09-test-alarme.png)
 
-**Figure 170** · #42 et #43 fusionnées, déploiement relancé
+**Figure 172** · #42 et #43 fusionnées, déploiement relancé
 
-![Figure 170](s12-10-fusions-42-43.png)
+![Figure 172](s12-10-fusions-42-43.png)
 
-**Figure 171** · mail OK reçu le 25.11 à 14:42 (heure suisse) = 13:42:52 UTC, retour à la normale notifié (compte masqué)
+**Figure 173** · mail OK reçu le 25.11 à 14:42 (heure suisse) = 13:42:52 UTC, retour à la normale notifié (compte masqué)
 
-![Figure 171](s12-11-mail-ok.png)
+![Figure 173](s12-11-mail-ok.png)
 
 ## Sprint 13 · reprise après sinistre
 
-**Figure 172** · pull request : suppression complète de dev depuis le dépôt (workflow reprise), seuils Lighthouse
+**Figure 174** · pull request : suppression complète de dev depuis le dépôt (workflow reprise), seuils Lighthouse
 
-![Figure 172](s13-01-pr-reprise.png)
+![Figure 174](s13-01-pr-reprise.png)
 
-**Figure 173** · #34 et #33 fusionnées, exécutions automatiques annulées
+**Figure 175** · #34 et #33 fusionnées, exécutions automatiques annulées
 
-![Figure 173](s13-02-fusions.png)
+![Figure 175](s13-02-fusions.png)
 
-**Figure 174** · administrateur (CloudShell) : rôle de la pipeline mis à jour (versions d'objets du bucket statique), sans remplacement
+**Figure 176** · administrateur (CloudShell) : rôle de la pipeline mis à jour (versions d'objets du bucket statique), sans remplacement
 
-![Figure 174](s13-03-bootstrap-versions.png)
+![Figure 176](s13-03-bootstrap-versions.png)
+
+**Figure 177** · lancement du déploiement prod (paramètres prod : socle réseau et sécurité, sans NAT ni EKS)
+
+![Figure 177](s13-04-lancement-prod.png)
+
+**Figure 178** · pipeline #121 : étapes 1 à 5 vertes, déploiement prod en attente de la revue de l'exploitant (environnement prod protégé)
+
+![Figure 178](s13-05-prod-en-attente.jpg)
+
+**Figure 179** · fenêtre de revue du déploiement prod (relecteur obligatoire de l'environnement prod)
+
+![Figure 179](s13-06-revue-prod.png)
+
+**Figure 180** · approbation du déploiement prod par l'exploitant, avec commentaire de validation
+
+![Figure 180](s13-07-approbation-prod.png)
+
+**Figure 181** · pipeline #121 : les 7 étapes vertes, prod déployée après approbation, vérifications post-déploiement
+
+![Figure 181](s13-08-prod-deployee.jpg)
 
 ## Documentation · journal, ADR, indicateurs DORA
 
-**Figure 175** · journal du 24.11 (incidents, gouvernance, DORA) et ADR 0006 (sprint 4 reporté pour incident AWS)
+**Figure 182** · journal du 24.11 (incidents, gouvernance, DORA) et ADR 0006 (sprint 4 reporté pour incident AWS)
 
-![Figure 175](doc-01-journal-adr.png)
+![Figure 182](doc-01-journal-adr.png)
 
-**Figure 176** · pull request #29 : journal du 24.11, DORA, ADR 0006
+**Figure 183** · pull request #29 : journal du 24.11, DORA, ADR 0006
 
-![Figure 176](doc-02-pr-journal.png)
+![Figure 183](doc-02-pr-journal.png)
 
-**Figure 177** · pull request #30 : publication des captures masquées
+**Figure 184** · pull request #30 : publication des captures masquées
 
-![Figure 177](doc-03-pr-captures.png)
+![Figure 184](doc-03-pr-captures.png)
+
+**Figure 185** · #45 (captures) et #29 (journal, DORA, ADR 0006, rapport) fusionnées sur main
+
+![Figure 185](doc-04-fusions-docs.png)
