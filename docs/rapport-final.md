@@ -37,12 +37,12 @@ Le portail des portefeuilles (Flask, une image pour deux rôles, `web` et `api`)
 | Sécurité | WAF : limitation de débit par IP | 1er blocage 403 après 26 s d'envoi soutenu | blocage | ✅ |
 | Sécurité | Accès direct à l'ALB | refusé (aucune réponse) | refusé | ✅ |
 | Monitoring | Alerte 5xx de bout en bout | panne 14:29:30 → ALARM 14:33:52 → mail reçu 14:33 (4 min 22 s) ; OK notifié à 14:42 | < 5 min | ✅ |
-| Fiabilité | RTO / RPO | voir section 2.1 | documentés | (exercice du sprint 13) |
+| Fiabilité | RTO / RPO | RPO nul par conception ; RTO non chronométré (accès AWS coupé le 26.11), voir 2.1 | documentés | ⚠️ écart 5 |
 | Sécurité | Score Security Hub | non mesuré : service non activé sur le compte partagé | ≥ 90 % | ⚠️ écart 3 |
 
 ### 2.1 Reprise après sinistre (sprint 13)
 
-Suppression complète de `dev` depuis le dépôt (workflow `reprise`, confirmation écrite), puis recréation par la pipeline. Le **RPO est nul par conception** : l'application est sans état, la configuration et l'infrastructure sont dans Git, et l'image est signée et adressée par digest. Le RTO mesuré est consigné dans `docs/journal.md`.
+Procédure prête et versionnée : suppression complète de `dev` depuis le dépôt (workflow `reprise`, confirmation écrite `supprimer-dev`), puis recréation par la pipeline. Le **RPO est nul par conception** : l'application est sans état, l'infrastructure et la configuration sont dans Git, et l'image est signée et adressée par digest. **L'exercice chronométré n'a pas pu être joué** : l'accès au projet AWS de la classe a été coupé le 26.11. Durées observées sur les déploiements réels du 25.11, pour estimer le RTO : création du cluster EKS et de son nœud environ 15 min, application, ALB, CloudFront et DNS environ 10 min, soit un RTO estimé de 25 à 35 min pour un `dev` complet.
 
 ## 3. Écarts par rapport au cahier des charges
 
@@ -51,7 +51,8 @@ Suppression complète de `dev` depuis le dépôt (workflow `reprise`, confirmati
 3. **Security Hub, GuardDuty, AWS Config** : services de niveau compte, non activés sur le compte partagé de la classe ; leur activation est demandée au formateur.
 4. **Sprint 4 (Network Firewall) reporté** : un incident interne AWS bloque toutes les opérations Network Firewall du compte (ADR 0006).
 5. **Un seul nœud EKS en dev** : le quota du compte est à 62/64 vCPU (ADR 0008).
-6. **Domaine fictif `leman-finance.example`** : non délégable, sans certificat public. L'origine est jointe en HTTP derrière CloudFront, et la résolution est vérifiée sur les serveurs faisant autorité (ADR 0005).
+6. **Exercice de reprise non chronométré** : accès au compte coupé le 26.11 (voir 2.1).
+7. **Domaine fictif `leman-finance.example`** : non délégable, sans certificat public. L'origine est jointe en HTTP derrière CloudFront, et la résolution est vérifiée sur les serveurs faisant autorité (ADR 0005).
 
 ## 4. Actions correctives (incidents réels de la pipeline)
 
@@ -66,6 +67,8 @@ Suppression complète de `dev` depuis le dépôt (workflow `reprise`, confirmati
 | Mesures trompeuses (HEAD en cache masquant un 403, WAF testé en rafale trop courte) | mesures en GET réels, envoi soutenu chronométré | #41 |
 | SonarQube : note de sécurité C sur le nouveau code (action non épinglée, `pip` sans version) | action épinglée par SHA, plus de `pip` | #33 |
 | Une capture publiée montrait le numéro de compte dans l'en-tête de la console | masque élargi, PR remplacée | #45 |
+| L'étape 7 échouait en silence et affichait le numéro de compte dans le journal public de la prod | piles lues par leur nom, masquage, `pipefail` | rendu final |
+| Lighthouse enregistrait le jeton de test de charge dans ses rapports | jeton masqué dans les rapports archivés, Lighthouse lancé sans jeton | rendu final |
 
 ## 5. Risques acceptés
 

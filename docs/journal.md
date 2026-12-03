@@ -35,6 +35,12 @@
 | 2026-11-25 | S9 | Décision | ADR 0008 : quota du compte partagé à 62/64 vCPU ; un seul nœud t3.medium en dev, risque accepté (pas de redondance des nœuds) |
 | 2026-11-25 | S13 | Réalisation | Workflow reprise : suppression complète de dev depuis le dépôt (confirmation écrite), recréation par la pipeline pour mesurer le RTO (PR #33) |
 | 2026-11-25 | S12 | Réalisation | Injection de panne PANNE_SIMULEE (503 sur /api/*, sondes saines) pour le test d'alarme 5xx de bout en bout (PR #35) |
+| 2026-11-25 | S9–S11 | Incident | 4e à 6e essais : droit de lecture ECR, NACL publique fermée au port 80 (CloudFront en 504), clé KMS refusant CloudFront (statiques en 403) ; corrigés (PR #36, #37, #40) |
+| 2026-11-25 | S9–S12 | Mesure | EKS conforme, DNS 23,7 ms, bascule DNS 50 s, cache statique 100 %, WAF bloquant après 26 s d'envoi soutenu, alarme 5xx notifiée par mail en 4 min 22 s |
+| 2026-11-25 | Étape 5 | Mesure | ZAP 0 alerte (66 PASS), k6 p95 190 ms et 0 % d'erreur, Lighthouse 100 / 100 / 96 / 100 : pipeline entièrement verte |
+| 2026-11-25 | S13 | Réalisation | Déploiement prod (socle réseau et sécurité) approuvé par l'exploitant : pipeline #121, 7 étapes vertes |
+| 2026-11-25 | Qualité | Autocritique | Trois scripts de mesure donnaient de faux résultats (vérificateur muet, HEAD en cache, WAF testé en rafale) ; corrigés et mesures refaites (PR #38, #41) |
+| 2026-11-26 | S13 | Constat | Accès au projet AWS de la classe coupé : exercice de reprise chronométré non joué, démontage de dev à faire par le formateur |
 
 ## Indicateurs DORA
 
@@ -43,7 +49,8 @@
 | G0 | 0 / 0 | — | — | — |
 | S1–S3 | 2 / 0 (1 échec) | — | 1 sur 2 (50 %), corrigé par PR #10 | 25 min (échec 09:57 → dev déployé 10:22) |
 | S5–S8 | 9 / 0 (2 échecs) | — | 2 sur 9 (22 %) : droits Secrets Manager, mesure VPN | 35 min (sprint 7 : échec 08:36 → VPN déployés 09:11) |
-| S9–S12 (25.11, en cours) | 4 / 0 (3 échecs) | — | 3 sur 4 (75 %) : quota SG, pile en nettoyage, rôle lié au service EKS | à consigner après le déploiement réussi |
+| S9–S12 (25.11) | 11 / 0 (6 échecs) | — | 6 sur 11 (55 %) : quota SG, pile en nettoyage, rôle lié au service EKS, lecture ECR, NACL, clé KMS | 6 h 40 (1er échec 08:00 → dev complet et vert 14:40) |
+| S13 (25.11) | 1 / 1 | 34 min (commit 14:22 → prod déployée 14:47, approbation comprise) | 0 sur 1 | — |
 
 ## Contrôles techniques par sprint
 
